@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download School Hub</title>
+<style>
+  :root { --bg: #f6f4ef; --card: #fff; --text: #1d1b18; --muted: #6b665d; --accent: #2f5d50; --onaccent: #fff; --line: #e3dfd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16150f; --card: #22211b; --text: #f1eee6; --muted: #a8a294; --accent: #7fb8a6; --onaccent: #10201b; --line: #34322a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 1.15rem; margin: 0 0 12px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--onaccent); text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+  .mine { outline: 3px solid var(--accent); outline-offset: 2px; }
+  ol { padding-left: 20px; margin: 16px 0 0; color: var(--muted); }
+  li { margin-bottom: 6px; }
+  .small { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>School Hub</h1>
+  <p class="lead">Your assignments, tests and study plan in one place. <span id="ver"></span></p>
+
+  <div class="card" id="mac">
+    <h2>Mac</h2>
+    <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub.dmg">Download for Mac</a>
+    <ol>
+      <li>Open the downloaded file and drag <b>School Hub</b> onto <b>Applications</b>.</li>
+      <li>Open School Hub. The first time, the Mac says it can't check it for malware. Click <b>Done</b>.</li>
+      <li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>. Scroll down and click <b>Open Anyway</b> next to School Hub. After that it opens normally.</li>
+    </ol>
+    <p class="small">For Macs with Apple chips (M1 or newer, from late 2020 on).</p>
+  </div>
+
+  <div class="card" id="win">
+    <h2>Windows</h2>
+    <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub-Setup.exe">Download for Windows</a>
+    <ol>
+      <li>Open the downloaded file.</li>
+      <li>If Windows says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>It installs and opens by itself.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>After it's installed</h2>
+    <ol>
+      <li>Open <b>Settings</b> and sign in to Classroom so School Hub can find your assignments.</li>
+      <li>School Hub updates itself. When a new version is ready, it shows an <b>Update</b> button.</li>
+    </ol>
+  </div>
+</main>
+<script>
+  // Point out the download for this computer, and show the current version.
+  const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
+  const isWin = /Win/i.test(navigator.platform || navigator.userAgent);
+  if (isMac) document.getElementById('mac').classList.add('mine');
+  if (isWin) { document.getElementById('win').classList.add('mine'); document.querySelector('main').insertBefore(document.getElementById('win'), document.getElementById('mac')); }
+  fetch('https://api.github.com/repos/technochan11/school-hub-downloads/releases/latest')
+    .then((r) => r.ok ? r.json() : null)
+    .then((r) => { if (r && r.tag_name) document.getElementById('ver').textContent = 'Latest version: ' + r.tag_name.replace(/^v/, '') + '.'; })
+    .catch(() => {});
+</script>
+</body>
+</html>
