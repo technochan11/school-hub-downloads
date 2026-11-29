@@ -3,68 +3,227 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download School Hub</title>
-<style>
-  :root { --bg: #f6f4ef; --card: #fff; --text: #1d1b18; --muted: #6b665d; --accent: #2f5d50; --onaccent: #fff; --line: #e3dfd6; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #16150f; --card: #22211b; --text: #f1eee6; --muted: #a8a294; --accent: #7fb8a6; --onaccent: #10201b; --line: #34322a; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1 { font-size: 2rem; margin: 0 0 4px; }
-  .lead { color: var(--muted); margin: 0 0 32px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
-  .card h2 { font-size: 1.15rem; margin: 0 0 12px; }
-  .btn { display: inline-block; background: var(--accent); color: var(--onaccent); text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
-  .mine { outline: 3px solid var(--accent); outline-offset: 2px; }
-  ol { padding-left: 20px; margin: 16px 0 0; color: var(--muted); }
-  li { margin-bottom: 6px; }
-  .small { color: var(--muted); font-size: .9rem; }
-</style>
+<title>School Hub</title>
+<meta name="description" content="School Hub reads your Google Classroom and builds a study plan around the time you actually have. Free while in beta, for Mac and Windows.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="School Hub">
+<meta property="og:description" content="Homework that plans itself. School Hub reads your Google Classroom and builds a study plan around the time you actually have.">
+<meta property="og:image" content="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-apple" viewBox="0 0 1024 1024"><path transform="translate(0,960) scale(1,-1)" fill="currentColor" d="M893.2 281.64c-2.484 5.586-6.317 10.189-11.096 13.531l-0.104 0.069c-67.88 46.64-82 126.2-82 184.76 0 70.68 53.88 132.24 86 162.68 6.166 5.845 10.002 14.095 10.002 23.24s-3.837 17.395-9.988 23.227l-0.014 0.013c-50.72 47.88-134.72 78.84-214 78.84-59.64-0.047-115.038-18.165-161.027-49.173l1.027 0.653c-44.755 30.38-99.97 48.502-159.418 48.502-79.551 0-151.523-32.452-203.399-84.839l-0.023-0.023c-52.724-53.794-85.263-127.543-85.263-208.891 0-2.753 0.037-5.497 0.111-8.232l-0.009 0.403c3.429-141.744 64.373-268.613 160.289-358.668l0.271-0.252c28.452-26.926 66.959-43.481 109.333-43.481 0.164 0 0.328 0 0.492 0.001h350.695c0.090 0 0.196 0 0.302 0 45.771 0 87.035 19.296 116.101 50.198l0.077 0.082c26.772 28.748 50.405 61.024 69.982 95.884l1.298 2.516c28.080 51.32 24.48 59.32 20.36 68.96zM754.68 157.88c-17.373-18.416-41.941-29.881-69.187-29.881-0.145 0-0.29 0-0.435 0.001h-350.698c-0.091 0-0.199 0-0.306 0-25.369 0-48.423 9.915-65.497 26.082l0.044-0.041c-84.196 78.973-137.56 189.95-140.589 313.413l-0.011 0.547c-0.058 1.943-0.091 4.23-0.091 6.524 0 63.694 25.448 121.445 66.732 163.638l-0.041-0.042c39.832 40.669 95.31 65.881 156.676 65.881 0.255 0 0.509 0 0.764-0.001h3.081c52.086-0.566 99.76-18.998 137.293-49.444l-0.413 0.324c5.426-4.373 12.404-7.020 20-7.020s14.574 2.647 20.062 7.068l-0.062-0.048c37.705 30.595 86.283 49.121 139.189 49.121 0.285 0 0.571-0.001 0.856-0.002h-0.044c53.342-0.639 102.977-15.96 145.211-42.098l-1.211 0.698c-52-58.080-80-121.88-80-182.6 0-95.080 30.56-170.92 88.72-221.2-19.417-38.626-42.774-71.845-70.254-101.15l0.214 0.23zM512.92 840c18.399 69.558 80.768 120 154.919 120 0.056 0 0.113 0 0.169 0h3.991c17.673 0 32-14.327 32-32s-14.327-32-32-32v0h-4c-0.003 0-0.005 0-0.008 0-44.491 0-81.912-30.265-92.801-71.33l-0.151-0.67c-3.68-13.92-16.161-24.016-31-24.016-17.682 0-32.016 14.334-32.016 32.016 0 2.843 0.371 5.599 1.066 8.223l-0.050-0.223z"/></symbol>
+  <symbol id="ic-windows" viewBox="0 0 1024 1024"><path transform="translate(0,960) scale(1,-1)" fill="currentColor" d="M832 416h-320c-17.673 0-32-14.327-32-32v0-229.8c0-0.011 0-0.023 0-0.035 0-15.651 11.236-28.678 26.082-31.454l0.198-0.031 320-58.16c1.685-0.331 3.622-0.52 5.604-0.52 0.041 0 0.082 0 0.123 0h-0.006c17.673 0 32 14.327 32 32v0 288c0 17.673-14.327 32-32 32v0zM800 134.36l-256 46.52v171.12h256zM384 416h-256c-17.673 0-32-14.327-32-32v0-160c0.002-15.649 11.238-28.674 26.082-31.449l0.198-0.031 256-46.56c1.712-0.318 3.689-0.506 5.708-0.52h0.012c17.673 0 32 14.327 32 32v0 206.56c0 17.673-14.327 32-32 32v0zM352 215.8l-192 34.92v101.28h192zM852.52 824.56c-5.511 4.627-12.683 7.437-20.51 7.437-2.025 0-4.007-0.188-5.928-0.548l0.198 0.031-320-58.2c-15.042-2.806-26.278-15.831-26.28-31.48v0-229.8c0-17.673 14.327-32 32-32v0h320c17.673 0 32 14.327 32 32v0 288c0 0.002 0 0.003 0 0.005 0 9.841-4.442 18.644-11.431 24.514l-0.049 0.040zM800 544h-256v171.12l256 46.52zM404.52 743.12c-5.511 4.627-12.683 7.437-20.51 7.437-2.025 0-4.007-0.188-5.928-0.548l0.198 0.031-256-46.56c-15.042-2.806-26.278-15.831-26.28-31.48v0-160c0-17.673 14.327-32 32-32v0h256c17.673 0 32 14.327 32 32v0 206.56c0 0.002 0 0.003 0 0.005 0 9.841-4.442 18.644-11.431 24.514l-0.049 0.040zM352 544h-192v101.28l192 34.72z"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 1024 1024"><path transform="translate(0,960) scale(1,-1)" fill="currentColor" d="M704 896h-384c-53.019 0-96-42.981-96-96v0-704c0-53.019 42.981-96 96-96v0h384c53.019 0 96 42.981 96 96v0 704c0 53.019-42.981 96-96 96v0zM288 704h448v-512h-448zM320 832h384c17.673 0 32-14.327 32-32v0-32h-448v32c0 17.673 14.327 32 32 32v0zM704 64h-384c-17.673 0-32 14.327-32 32v0 32h448v-32c0-17.673-14.327-32-32-32v0z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 1024 1024"><path transform="translate(0,960) scale(1,-1)" fill="none" stroke="currentColor" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" d="M918.64 649.36l-512-512c-5.792-5.798-13.797-9.385-22.64-9.385s-16.848 3.587-22.64 9.385v0l-224 224c-5.794 5.794-9.378 13.799-9.378 22.64 0 17.683 14.335 32.018 32.018 32.018 8.841 0 16.846-3.584 22.64-9.378v0l201.36-201.4 489.36 489.4c5.794 5.794 13.799 9.378 22.64 9.378 17.683 0 32.018-14.335 32.018-32.018 0-8.841-3.584-16.846-9.378-22.64v0z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">School Hub</a>
+    <nav class="nav-links">
+      <a href="#does">What it does</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn" href="#get" id="navGet">Download</a>
+  </div>
+</header>
+
 <main>
-  <h1>School Hub</h1>
-  <p class="lead">Your assignments, tests and study plan in one place. <span id="ver"></span></p>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="rise">Homework that plans itself.</h1>
+      <p class="lead rise">School Hub reads your Google Classroom and builds a study plan around the time you actually have.</p>
+      <div class="cta rise">
+        <a class="btn" href="#get" id="heroGet">Download School Hub</a>
+        <a class="btn secondary" href="#does">What it does</a>
+      </div>
+      <p class="note rise">Free while it is in beta. Mac and Windows, with an iPhone app on the way.</p>
+    </div>
+  </section>
 
-  <div class="card" id="mac">
-    <h2>Mac</h2>
-    <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub.dmg">Download for Mac</a>
-    <ol>
-      <li>Open the downloaded file and drag <b>School Hub</b> onto <b>Applications</b>.</li>
-      <li>Open School Hub. The first time, the Mac says it can't check it for malware. Click <b>Done</b>.</li>
-      <li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>. Scroll down and click <b>Open Anyway</b> next to School Hub. After that it opens normally.</li>
-    </ol>
-    <p class="small">For Macs with Apple chips (M1 or newer, from late 2020 on).</p>
-  </div>
+  <section id="does">
+    <div class="wrap split">
+      <header>
+        <h2>What it does</h2>
+        <p>Six jobs you would otherwise be doing by hand on a Sunday night.</p>
+      </header>
+      <div class="rows">
+        <article class="row">
+          <h3>Reads your Classroom</h3>
+          <p>Opens your own Classroom pages in a hidden window, signed in as you, and pulls out every assignment, test and due date. It only ever reads. It cannot post, submit or change anything.</p>
+        </article>
+        <article class="row">
+          <h3>Plans your week</h3>
+          <p>Turns that list into study blocks sized to the free time you have told it about, and reshuffles them when something new lands or a test moves.</p>
+        </article>
+        <article class="row">
+          <h3>Tests you properly</h3>
+          <p>Practice tests you answer from the keyboard, with real feedback on what you got wrong and what to go back to. Cram mode builds a session out of your own notes and photos.</p>
+        </article>
+        <article class="row">
+          <h3>Takes notes in class</h3>
+          <p>Record a lesson and School Hub writes up the main ideas, the key terms, what the teacher stressed, and any test date said out loud. The sound becomes text on your own computer.</p>
+        </article>
+        <article class="row">
+          <h3>Types up your handwriting</h3>
+          <p>Photograph a page of handwritten work and get it back as typed text you can search, keep and revise from.</p>
+        </article>
+        <article class="row">
+          <h3>Follows you to your phone</h3>
+          <p>The iPhone app signs in with the same Google account, so work you tick off on the bus has moved to the computer by the time you are home.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <div class="card" id="win">
-    <h2>Windows</h2>
-    <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub-Setup.exe">Download for Windows</a>
-    <ol>
-      <li>Open the downloaded file.</li>
-      <li>If Windows says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li>
-      <li>It installs and opens by itself.</li>
-    </ol>
-  </div>
+  <section class="band">
+    <div class="wrap">
+      <h2>And what it will not do</h2>
+      <div class="claims">
+        <p class="claim"><b>It never writes to Classroom.</b> <span>It reads your pages as you, and has no way to post, submit or change a single thing in them.</span></p>
+        <p class="claim"><b>Your voice stays on your computer.</b> <span>Lecture sound is turned into text on the machine itself, and the recording is deleted once the notes are written unless you ask to keep it.</span></p>
+        <p class="claim"><b>Nothing is sold and nothing is tracked.</b> <span>No advertising, no selling your schoolwork on, and nothing handed to an AI company to train on.</span></p>
+        <p class="claim"><b>You can delete all of it.</b> <span>One button in Settings erases your assignments, tests, study plan and photographed work from every School Hub app, for good.</span></p>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>After it's installed</h2>
-    <ol>
-      <li>Open <b>Settings</b> and sign in to Classroom so School Hub can find your assignments.</li>
-      <li>School Hub updates itself. When a new version is ready, it shows an <b>Update</b> button.</li>
-    </ol>
-  </div>
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <p class="muted" style="margin-top:14px">School Hub is free while it is in beta. When billing opens, this is the shape it will take.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Beta</h3>
+          <!-- PLACEHOLDER PRICE: the free side. -->
+          <p class="price">Free</p>
+          <p class="muted" style="font-size:.94rem">While School Hub is still being finished.</p>
+          <ul class="ticks">
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything the app can do</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Mac and Windows</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Updates itself when a new version lands</span></li>
+          </ul>
+          <a class="btn secondary" href="#get">Download School Hub</a>
+        </article>
+
+        <article class="card lead-card">
+          <h3>School Hub Plus <span class="flag">Not live yet</span></h3>
+          <!-- PLACEHOLDER PRICE: change the number here and nowhere else. -->
+          <p class="price"><span class="nums">$5</span> <small>a month</small></p>
+          <p class="muted" style="font-size:.94rem">Final price not decided.</p>
+          <ul class="ticks">
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything in the beta, kept running</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Classroom scanned through the school day</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Lecture notes and practice tests</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Your phone and computer kept in step</span></li>
+          </ul>
+          <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
+          <a class="btn" href="#pricing" aria-disabled="true" id="subscribe">Subscribe</a>
+          <p class="after-btn">Checkout opens once Stripe is switched on.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="get" class="band">
+    <div class="wrap">
+      <h2>Get School Hub</h2>
+      <p class="version nums" id="version">Reading the latest version.</p>
+      <div class="get" id="getCards">
+
+        <article class="card" data-os="mac">
+          <header>
+            <h3><svg aria-hidden="true"><use href="#ic-apple"></use></svg>Mac</h3>
+            <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub.dmg">Download for Mac</a>
+          </header>
+          <ol>
+            <li>Open the downloaded file and drag <strong>School Hub</strong> onto <strong>Applications</strong>.</li>
+            <li>Open it. The first time, the Mac says it cannot check the app for malware, because it is not signed with a paid certificate yet. Click <strong>Done</strong>.</li>
+            <li>Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>. After that it opens normally.</li>
+          </ol>
+          <p class="alt">That build is for Apple chips, M1 and newer. On an Intel Mac (2019 or older) take <a href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub-intel.dmg">School-Hub-intel.dmg</a> instead. To check which you have: Apple menu, About This Mac.</p>
+        </article>
+
+        <article class="card" data-os="win">
+          <header>
+            <h3><svg aria-hidden="true"><use href="#ic-windows"></use></svg>Windows</h3>
+            <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub-Setup.exe">Download for Windows</a>
+          </header>
+          <ol>
+            <li>Open the downloaded file.</li>
+            <li>If Windows says "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. Same reason as the Mac warning: no paid certificate yet.</li>
+            <li>It installs and opens by itself.</li>
+          </ol>
+        </article>
+
+        <article class="card" data-os="ios">
+          <header>
+            <h3><svg aria-hidden="true"><use href="#ic-phone"></use></svg>iPhone</h3>
+          </header>
+          <p class="muted">Not on the App Store yet. It signs in with the same Google account as the computer app and shows the same homework, so anything you tick off on one has moved to the other within seconds.</p>
+        </article>
+
+        <article class="card">
+          <header><h3>Once it is installed</h3></header>
+          <ol>
+            <li>Open <strong>Settings</strong>, then <strong>Your account</strong>, and click <strong>Sign in with Google</strong>. Pick the Google account your classes are in. That one sign-in starts the Classroom scans and registers the computer on your account.</li>
+            <li>On a Mac it keeps running in the menu bar, as the graduation cap at the top of the screen. Quit it from there or with Cmd+Q.</li>
+          </ol>
+        </article>
+
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>School Hub, made by Noah.</span>
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/technochan11/school-hub-downloads/releases">All versions</a>
+    </nav>
+  </div>
+</footer>
+
 <script>
-  // Point out the download for this computer, and show the current version.
-  const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
-  const isWin = /Win/i.test(navigator.platform || navigator.userAgent);
-  if (isMac) document.getElementById('mac').classList.add('mine');
-  if (isWin) { document.getElementById('win').classList.add('mine'); document.querySelector('main').insertBefore(document.getElementById('win'), document.getElementById('mac')); }
+  // Put the download for this computer first, and name it on the hero button.
+  var ua = navigator.userAgent;
+  var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var os = /Mac|iPhone|iPad/i.test(platform + ua) ? 'mac' : /Win/i.test(platform + ua) ? 'win' : null;
+  if (os) {
+    var cards = document.getElementById('getCards');
+    var mine = cards.querySelector('[data-os="' + os + '"]');
+    if (mine) cards.insertBefore(mine, cards.firstElementChild);
+    var label = os === 'mac' ? 'Download for Mac' : 'Download for Windows';
+    document.getElementById('heroGet').textContent = label;
+    document.getElementById('navGet').textContent = label;
+  }
+
+  // The version comes from the latest release in the downloads repo.
   fetch('https://api.github.com/repos/technochan11/school-hub-downloads/releases/latest')
-    .then((r) => r.ok ? r.json() : null)
-    .then((r) => { if (r && r.tag_name) document.getElementById('ver').textContent = 'Latest version: ' + r.tag_name.replace(/^v/, '') + '.'; })
-    .catch(() => {});
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (r) {
+      var el = document.getElementById('version');
+      el.textContent = r && r.tag_name
+        ? 'Latest version: ' + r.tag_name.replace(/^v/, '') + '. It updates itself after that.'
+        : 'It updates itself once installed.';
+    })
+    .catch(function () {
+      document.getElementById('version').textContent = 'It updates itself once installed.';
+    });
+
+  // Until Stripe is switched on, the Subscribe button says so rather than
+  // pretending to go somewhere.
+  document.getElementById('subscribe').addEventListener('click', function (e) { e.preventDefault(); });
 </script>
+
 </body>
 </html>
