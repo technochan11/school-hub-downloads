@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>School Hub</title>
-<meta name="description" content="School Hub reads your Google Classroom and builds a study plan around the time you actually have. Free while in beta, for Mac and Windows.">
+<meta name="description" content="School Hub reads your Google Classroom and builds a study plan around the time you actually have. Free to start, for Mac and Windows.">
 <link rel="icon" href="icon.png">
 <meta property="og:title" content="School Hub">
 <meta property="og:description" content="Homework that plans itself. School Hub reads your Google Classroom and builds a study plan around the time you actually have.">
@@ -29,6 +29,7 @@
     <nav class="nav-links">
       <a href="#does">What it does</a>
       <a href="#pricing">Pricing</a>
+      <a href="#questions">Questions</a>
     </nav>
     <a class="btn" href="#get" id="navGet">Download</a>
   </div>
@@ -43,7 +44,7 @@
         <a class="btn" href="#get" id="heroGet">Download School Hub</a>
         <a class="btn secondary" href="#does">What it does</a>
       </div>
-      <p class="note rise">Free while it is in beta. Mac and Windows, with an iPhone app on the way.</p>
+      <p class="note rise">Free to start, with no card. Mac and Windows, with an iPhone app on the way.</p>
     </div>
   </section>
 
@@ -97,36 +98,102 @@
   <section id="pricing">
     <div class="wrap">
       <h2>Pricing</h2>
-      <p class="muted" style="margin-top:14px">School Hub is free while it is in beta. When billing opens, this is the shape it will take.</p>
-      <div class="cards">
+      <p class="muted intro">Staying on top of your work is free. The AI study tools come with a free amount every month. Pro and Max give you more of them, with a stronger model writing your practice.</p>
+      <!-- The free amounts are set in supabase/functions/_shared/plan.ts; keep these in step.
+           PRICES: $8.49 and $13.89 appear here and in the "who is paying" section below. -->
+      <div class="cards tiers">
         <article class="card">
-          <h3>Beta</h3>
-          <!-- PLACEHOLDER PRICE: the free side. -->
-          <p class="price">Free</p>
-          <p class="muted" style="font-size:.94rem">While School Hub is still being finished.</p>
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <p class="muted sub">No card, no trial that runs out.</p>
           <ul class="ticks">
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything the app can do</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Mac and Windows</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Updates itself when a new version lands</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Classroom read for you all day, with no limit</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Today, calendar, study plan and reminders</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Your phone and computer kept in step</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 4 practice sessions, 1 cram session, 10 worked problems, 1 set of lecture notes</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Lessons read aloud in your computer's own voice</span></li>
           </ul>
           <a class="btn secondary" href="#get">Download School Hub</a>
         </article>
 
         <article class="card lead-card">
-          <h3>School Hub Plus <span class="flag">Not live yet</span></h3>
-          <!-- PLACEHOLDER PRICE: change the number here and nowhere else. -->
-          <p class="price"><span class="nums">$5</span> <small>a month</small></p>
-          <p class="muted" style="font-size:.94rem">Final price not decided.</p>
+          <h3>Pro <span class="flag">Not live yet</span></h3>
+          <p class="price">$8.49 <small>a month</small></p>
+          <p class="muted sub">Enough for a full course load.</p>
           <ul class="ticks">
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything in the beta, kept running</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Classroom scanned through the school day</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Lecture notes and practice tests</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Your phone and computer kept in step</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything in Free</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 30 practice sessions and 4 cram sessions, written by a stronger model</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>100 worked problems and 500 questions to the tutor</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>20 sets of lecture notes and 10 handwritten pages typed up</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>40 lesson slides read aloud in a natural voice</span></li>
           </ul>
           <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
-          <a class="btn" href="#pricing" aria-disabled="true" id="subscribe">Subscribe</a>
-          <p class="after-btn">Checkout opens once Stripe is switched on.</p>
+          <a class="btn subscribe" href="#pricing" aria-disabled="true">Get Pro</a>
+          <p class="after-btn">Checkout is not open yet.</p>
         </article>
+
+        <article class="card">
+          <h3>Max <span class="flag">Not live yet</span></h3>
+          <p class="price">$13.89 <small>a month</small></p>
+          <p class="muted sub">For exam season and heavy weeks.</p>
+          <ul class="ticks">
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything in Pro</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 50 practice sessions and 8 cram sessions</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>200 worked problems and 1,000 questions to the tutor</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>30 sets of lecture notes and 20 handwritten pages typed up</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>80 lesson slides read aloud in a natural voice</span></li>
+          </ul>
+          <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
+          <a class="btn secondary subscribe" href="#pricing" aria-disabled="true">Get Max</a>
+          <p class="after-btn">Checkout is not open yet.</p>
+        </article>
+      </div>
+      <p class="muted fine">Amounts start again on the 1st of each month. Extra rounds, examples and explanations inside a practice session never use up another one.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split payer">
+      <header>
+        <h2>If you are the one paying</h2>
+        <p>School Hub does not replace a good tutor. It covers the nights in between, using the work the teacher actually set.</p>
+      </header>
+      <dl class="compare">
+        <div><dt>One hour with an online tutor</dt><dd>about $45</dd></div>
+        <div><dt>A month of School Hub Pro</dt><dd>$8.49</dd></div>
+        <div><dt>A nine-month school year of Pro</dt><dd>$76.41</dd></div>
+        <p class="fine muted">The tutor figure is the middle of published US online tutoring prices in late 2026. Individual tutors charge more or less.</p>
+      </dl>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap split">
+      <header>
+        <h2>Questions</h2>
+        <p>The ones students and parents ask first.</p>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>Is using it cheating?</summary>
+          <p>No. It plans your time, tests you and explains what you got wrong. It cannot hand anything in, and when it types up handwriting it copies your words exactly, mistakes included.</p>
+        </details>
+        <details>
+          <summary>What happens when I use up the month's amount?</summary>
+          <p>The Classroom checks, the planner, the calendar and reminders carry on as normal. The AI study tools come back on the 1st, or straight away on a bigger plan.</p>
+        </details>
+        <details>
+          <summary>Does it work with a school Google account?</summary>
+          <p>Usually. Some schools set their accounts to refuse every outside app, and School Hub cannot get around that. Signing in is free, so you will know in a minute.</p>
+        </details>
+        <details>
+          <summary>Do I need my own AI account or key?</summary>
+          <p>No. Everything on this page works from the School Hub sign-in alone.</p>
+        </details>
+        <details>
+          <summary>Is there a contract?</summary>
+          <p>No. Pro and Max are paid a month at a time, and stopping puts you back on Free with your work untouched.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -160,6 +227,19 @@
             <li>If Windows says "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. Same reason as the Mac warning: no paid certificate yet.</li>
             <li>It installs and opens by itself.</li>
           </ol>
+        </article>
+
+        <article class="card" data-os="cros">
+          <header>
+            <h3>Chromebook <span class="flag">Trial</span></h3>
+            <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub.deb">Download for Chromebook</a>
+          </header>
+          <ol>
+            <li>Open the Chromebook's <strong>Settings</strong>, then <strong>About ChromeOS</strong>, then <strong>Developers</strong>, and turn on <strong>Linux development environment</strong>. It takes a few minutes the first time.</li>
+            <li>Open the <strong>Files</strong> app, right-click the downloaded <strong>School-Hub.deb</strong>, and choose <strong>Install with Linux</strong>.</li>
+            <li>Open <strong>School Hub</strong> from the launcher, in the <strong>Linux apps</strong> folder.</li>
+          </ol>
+          <p class="alt">This is new and has not been tried on many Chromebooks. It needs an Intel or AMD chip, a school-managed Chromebook may have Linux switched off, and it does not update itself yet: download it again for a new version.</p>
         </article>
 
         <article class="card" data-os="ios">
@@ -197,12 +277,12 @@
   // Put the download for this computer first, and name it on the hero button.
   var ua = navigator.userAgent;
   var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  var os = /Mac|iPhone|iPad/i.test(platform + ua) ? 'mac' : /Win/i.test(platform + ua) ? 'win' : null;
+  var os = /CrOS/.test(ua) ? 'cros' : /Mac|iPhone|iPad/i.test(platform + ua) ? 'mac' : /Win/i.test(platform + ua) ? 'win' : null;
   if (os) {
     var cards = document.getElementById('getCards');
     var mine = cards.querySelector('[data-os="' + os + '"]');
     if (mine) cards.insertBefore(mine, cards.firstElementChild);
-    var label = os === 'mac' ? 'Download for Mac' : 'Download for Windows';
+    var label = os === 'mac' ? 'Download for Mac' : os === 'cros' ? 'Download for Chromebook' : 'Download for Windows';
     document.getElementById('heroGet').textContent = label;
     document.getElementById('navGet').textContent = label;
   }
@@ -220,9 +300,11 @@
       document.getElementById('version').textContent = 'It updates itself once installed.';
     });
 
-  // Until Stripe is switched on, the Subscribe button says so rather than
+  // Until Stripe is switched on, the plan buttons say so rather than
   // pretending to go somewhere.
-  document.getElementById('subscribe').addEventListener('click', function (e) { e.preventDefault(); });
+  document.querySelectorAll('.subscribe').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); });
+  });
 </script>
 
 </body>
