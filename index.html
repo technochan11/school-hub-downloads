@@ -12,8 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<script src="theme.js"></script>
+<!-- The ?v= on these two has to change whenever site.css or theme.js does.
+     Browsers keep the old file for ten minutes otherwise, and a new page with
+     old styling shows the plans as a bare list. -->
+<link rel="stylesheet" href="site.css?v=mxcww04m">
+<script src="theme.js?v=mxcww04m"></script>
 </head>
 <body>
 
@@ -107,7 +110,7 @@
       <div class="plans-card">
         <header class="plans-head">
           <h2>Start free. Pay only if you want more.</h2>
-          <div class="switch" role="group" aria-label="How to pay">
+          <div class="switch" role="group" aria-label="Show the prices for paying monthly or yearly">
             <button type="button" data-bill="monthly" aria-pressed="false">Monthly</button>
             <button type="button" data-bill="yearly" aria-pressed="true">Yearly, save up to <span data-pct>42</span>%</button>
           </div>

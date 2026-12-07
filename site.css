@@ -480,11 +480,10 @@ section { padding: clamp(56px, 7vw, 88px) 0; }
    the recommended plan, and the savings pills. */
 
 .plans-card {
-  background: var(--bg);
+  background: var(--bg-sunk);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: clamp(20px, 3vw, 32px);
-  box-shadow: var(--shadow);
+  padding: clamp(16px, 3vw, 32px);
 }
 
 .plans-card p, .plans-card li, .plans-card button, .plans-card a { font-size: 1rem; }
@@ -506,7 +505,7 @@ section { padding: clamp(56px, 7vw, 88px) 0; }
   gap: 4px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--bg-sunk);
+  background: var(--bg-page);
 }
 
 .switch button {
@@ -528,12 +527,15 @@ section { padding: clamp(56px, 7vw, 88px) 0; }
 
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 
+/* Each plan is a card of its own, side by side, in both tabs. */
 .plan {
   display: flex;
   flex-direction: column;
-  padding: 24px;
+  padding: clamp(16px, 2.2vw, 24px);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow);
 }
 
 .plan h3 { font-size: 1.25rem; }
@@ -545,13 +547,13 @@ section { padding: clamp(56px, 7vw, 88px) 0; }
   margin: 0 0 12px;
   padding: 4px 12px;
   border: 1px solid var(--rec-muted);
-  border-radius: 999px;
+  border-radius: 14px;
   font-weight: 700;
 }
 
 .plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 12px 0 4px; }
 
-.plan-price .big { font-family: var(--font-head); font-size: 3.75rem; line-height: 1; letter-spacing: -0.02em; }
+.plan-price .big { font-family: var(--font-head); font-size: clamp(2.9rem, 5.4vw, 3.75rem); line-height: 1; letter-spacing: -0.02em; }
 
 .plan-price .per { font-weight: 600; }
 
@@ -571,7 +573,7 @@ section { padding: clamp(56px, 7vw, 88px) 0; }
   align-self: flex-start;
   margin-top: 12px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--accent-soft);
   color: var(--accent-text);
   font-weight: 700;
@@ -601,9 +603,12 @@ section { padding: clamp(56px, 7vw, 88px) 0; }
 
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-@media (max-width: 900px) {
+/* The three cards stay side by side down to a small window. Only a phone
+   stacks them, one full-width card each. */
+@media (max-width: 700px) {
   .plans { grid-template-columns: 1fr; }
   .plan .ticks { margin-bottom: 0; }
+  .plan-price .big { font-size: 3.75rem; }
   .switch { width: 100%; }
   .switch button { flex: 1; padding-inline: 10px; }
 }
