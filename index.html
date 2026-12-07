@@ -96,69 +96,67 @@
 
   <section id="pricing">
     <div class="wrap">
-      <h2>Pricing</h2>
-      <p class="muted intro">Staying on top of your work is free. The AI study tools come with a free amount every month. Pro and Max give you more of them, with a stronger model writing your practice.</p>
-      <!-- The free amounts are set in supabase/functions/_shared/plan.ts; keep these in step.
-           PRICES: $8.49 and $13.89 a month, $59.70 and $96 a year. They appear only in these cards.
-           AMOUNTS: sized so that someone who uses every one of them still costs less
-           than the yearly price brings in per month (about $4.80 Pro, $7.70 Max). -->
-      <div class="cards tiers">
-        <article class="card">
-          <h3>Free</h3>
-          <p class="price">$0</p>
-          <p class="muted sub">No card, no trial that runs out.</p>
-          <ul class="ticks">
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Classroom read for you all day, with no limit</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Every test on your calendar, a study plan and reminders</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 4 practice tests, 1 video lesson and 10 worked problems</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Lessons read aloud in your computer's own voice</span></li>
-          </ul>
-          <a class="btn secondary" href="#get">Download School Hub</a>
-        </article>
-
-        <article class="card lead-card">
-          <h3>Pro <span class="flag">Not live yet</span></h3>
-          <p class="price">$8.49 <small>a month</small></p>
-          <div class="yearly">
-            <p class="y-head"><span>Billed yearly</span><span class="flag">40% off</span></p>
-            <p class="y-price"><s class="was"><span class="vh">Instead of </span>$101.88</s> <b>$59.70</b> <small>a year</small></p>
-            <p class="y-per">About $5 a month. $101.88 is twelve months at $8.49.</p>
+      <!-- One card, three plans. PRICES live in data-monthly and data-yearly on
+           each paid plan; the script at the bottom works out every other
+           number from them (the price per month, the crossed-out price, the
+           saving and the percent on the switch). The numbers written in the
+           HTML are the yearly view, for a browser with scripts turned off.
+           AMOUNTS: sized so that someone who uses every one of them still costs
+           less than the yearly price brings in per month. The free amounts are
+           set in supabase/functions/_shared/plan.ts; keep these in step. -->
+      <div class="plans-card">
+        <header class="plans-head">
+          <h2>Start free. Pay only if you want more.</h2>
+          <div class="switch" role="group" aria-label="How to pay">
+            <button type="button" data-bill="monthly" aria-pressed="false">Monthly</button>
+            <button type="button" data-bill="yearly" aria-pressed="true">Yearly, save up to <span data-pct>42</span>%</button>
           </div>
-          <p class="muted sub">Enough for a full course load.</p>
-          <ul class="ticks">
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything in Free</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 15 practice tests and 2 video lessons, written by a stronger model</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>100 worked problems and 500 questions to the tutor</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>10 handwritten pages typed up</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>20 lesson slides read aloud in a natural voice</span></li>
-          </ul>
-          <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
-          <a class="btn subscribe" href="#pricing" aria-disabled="true">Get Pro</a>
-          <p class="after-btn">Checkout is not open yet.</p>
-        </article>
+        </header>
+        <div class="plans">
+          <article class="plan">
+            <h3>Free</h3>
+            <p class="plan-price"><span class="big">$0</span></p>
+            <p class="billed">No card, no trial that runs out</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Classroom read all day, every test on your calendar, a study plan, and flashcards you type yourself</span></li>
+              <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 4 practice tests, 1 video lesson, 10 worked problems and 20 flashcard sets filled in from your classwork</span></li>
+            </ul>
+            <a class="btn outline" href="#get">Download School Hub</a>
+          </article>
 
-        <article class="card">
-          <h3>Max <span class="flag">Not live yet</span></h3>
-          <p class="price">$13.89 <small>a month</small></p>
-          <div class="yearly">
-            <p class="y-head"><span>Billed yearly</span><span class="flag">42% off</span></p>
-            <p class="y-price"><s class="was"><span class="vh">Instead of </span>$166.68</s> <b>$96</b> <small>a year</small></p>
-            <p class="y-per">$8 a month. $166.68 is twelve months at $13.89.</p>
-          </div>
-          <p class="muted sub">For exam season and heavy weeks.</p>
-          <ul class="ticks">
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything in Pro</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 25 practice tests and 4 video lessons</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>200 worked problems and 1,000 questions to the tutor</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>15 handwritten pages typed up</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>40 lesson slides read aloud in a natural voice</span></li>
-          </ul>
-          <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
-          <a class="btn secondary subscribe" href="#pricing" aria-disabled="true">Get Max</a>
-          <p class="after-btn">Checkout is not open yet.</p>
-        </article>
+          <article class="plan rec" data-monthly="8.49" data-yearly="59.70">
+            <p class="badge">We recommend this one</p>
+            <h3>Pro</h3>
+            <p class="plan-price"><span class="big" data-big>$4.98</span> <span class="per">a month</span> <s class="was" data-was><span class="vh">Instead of </span>$8.49</s></p>
+            <p class="billed" data-billed>Billed $59.70 once a year</p>
+            <p class="pill" data-pill>You save $42.18 a year</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>15 practice tests and 2 video lessons a month, written by a stronger model</span></li>
+              <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>100 worked problems, 500 questions to the tutor, and no limit on flashcard sets</span></li>
+              <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>10 handwritten pages typed up and 20 lesson slides read in a natural voice</span></li>
+            </ul>
+            <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
+            <a class="btn subscribe" href="#pricing" aria-disabled="true">Get Pro</a>
+            <p class="after-btn">Checkout is not open yet.</p>
+          </article>
+
+          <article class="plan" data-monthly="13.89" data-yearly="96">
+            <h3>Max</h3>
+            <p class="plan-price"><span class="big" data-big>$8</span> <span class="per">a month</span> <s class="was" data-was><span class="vh">Instead of </span>$13.89</s></p>
+            <p class="billed" data-billed>Billed $96 once a year</p>
+            <p class="pill" data-pill>You save $70.68 a year</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>25 practice tests and 4 video lessons a month</span></li>
+              <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>200 worked problems and 1,000 questions to the tutor</span></li>
+              <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>15 handwritten pages typed up and 40 lesson slides read in a natural voice</span></li>
+            </ul>
+            <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
+            <a class="btn outline subscribe" href="#pricing" aria-disabled="true">Get Max</a>
+            <p class="after-btn">Checkout is not open yet.</p>
+          </article>
+        </div>
+        <p class="plans-fine">Pro has everything in Free, and Max has everything in Pro. Amounts start again on the 1st of each month.</p>
       </div>
-      <p class="muted fine">Amounts start again on the 1st of each month. Extra rounds, examples and explanations inside a practice test never use up another one.</p>
     </div>
   </section>
 
@@ -224,19 +222,6 @@
           </ol>
         </article>
 
-        <article class="card" data-os="cros">
-          <header>
-            <h3>Chromebook <span class="flag">Trial</span></h3>
-            <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub-chromebook.zip">Download for Chromebook</a>
-          </header>
-          <ol>
-            <li>Open the Chromebook's <strong>Settings</strong>, then <strong>About ChromeOS</strong>, then <strong>Developers</strong>, and turn on <strong>Linux development environment</strong>. It takes a few minutes the first time.</li>
-            <li>Open the <strong>Files</strong> app and open the downloaded <strong>School-Hub-chromebook.zip</strong>. Copy the <strong>School-Hub.deb</strong> file inside it into <strong>Linux files</strong>, right-click it there, and choose <strong>Install with Linux</strong>.</li>
-            <li>Open <strong>School Hub</strong> from the launcher, in the <strong>Linux apps</strong> folder.</li>
-          </ol>
-          <p class="alt">This is new and has not been tried on many Chromebooks. It only works on a Chromebook with Linux turned on. Many school Chromebooks have Linux switched off, and on those School Hub cannot be installed, whatever kind of file it comes in. It also needs an Intel or AMD chip, and it does not update itself yet: download it again for a new version.</p>
-        </article>
-
         <article class="card">
           <header><h3>Once it is installed</h3></header>
           <ol>
@@ -266,12 +251,12 @@
   // Put the download for this computer first, and name it on the hero button.
   var ua = navigator.userAgent;
   var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  var os = /CrOS/.test(ua) ? 'cros' : /iPhone|iPad|Android/i.test(ua) ? null : /Mac/i.test(platform + ua) ? 'mac' : /Win/i.test(platform + ua) ? 'win' : null;
+  var os = /iPhone|iPad|Android|CrOS/i.test(ua) ? null : /Mac/i.test(platform + ua) ? 'mac' : /Win/i.test(platform + ua) ? 'win' : null;
   if (os) {
     var cards = document.getElementById('getCards');
     var mine = cards.querySelector('[data-os="' + os + '"]');
     if (mine) cards.insertBefore(mine, cards.firstElementChild);
-    var label = os === 'mac' ? 'Download for Mac' : os === 'cros' ? 'Download for Chromebook' : 'Download for Windows';
+    var label = os === 'mac' ? 'Download for Mac' : 'Download for Windows';
     document.getElementById('heroGet').textContent = label;
     document.getElementById('navGet').textContent = label;
   }
@@ -288,6 +273,37 @@
     .catch(function () {
       document.getElementById('version').textContent = 'It updates itself once installed.';
     });
+
+  // Monthly or yearly. Every number shown comes from the two real prices on
+  // each plan: nothing is typed in twice, and nothing is rounded to look nicer.
+  (function () {
+    var plans = [].slice.call(document.querySelectorAll('.plan[data-monthly]'));
+    var buttons = [].slice.call(document.querySelectorAll('.switch [data-bill]'));
+    // Money is worked out in whole cents so it never drifts.
+    var cents = function (v) { return Math.round(parseFloat(v) * 100); };
+    var money = function (c) { return '$' + (c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2)); };
+    var best = 0;
+    plans.forEach(function (p) {
+      var m = cents(p.dataset.monthly), y = cents(p.dataset.yearly);
+      best = Math.max(best, (m * 12 - y) / (m * 12));
+    });
+    document.querySelector('[data-pct]').textContent = Math.round(best * 100);
+    function show(bill) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.bill === bill)); });
+      plans.forEach(function (p) {
+        var m = cents(p.dataset.monthly), y = cents(p.dataset.yearly), saved = m * 12 - y;
+        var yearly = bill === 'yearly';
+        p.querySelector('[data-big]').textContent = money(yearly ? Math.round(y / 12) : m);
+        var was = p.querySelector('[data-was]');
+        was.hidden = !yearly;
+        was.lastChild.textContent = money(m);
+        p.querySelector('[data-billed]').textContent = yearly ? 'Billed ' + money(y) + ' once a year' : 'Billed every month';
+        p.querySelector('[data-pill]').textContent = yearly ? 'You save ' + money(saved) + ' a year' : 'Yearly would save you ' + money(saved);
+      });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.bill); }); });
+    show('yearly');
+  })();
 
   // Until Stripe is switched on, the plan buttons say so rather than
   // pretending to go somewhere.
