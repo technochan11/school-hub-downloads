@@ -99,7 +99,9 @@
       <h2>Pricing</h2>
       <p class="muted intro">Staying on top of your work is free. The AI study tools come with a free amount every month. Pro and Max give you more of them, with a stronger model writing your practice.</p>
       <!-- The free amounts are set in supabase/functions/_shared/plan.ts; keep these in step.
-           PRICES: $8.49 and $13.89 a month, $59.70 and $96 a year. They appear only in these cards. -->
+           PRICES: $8.49 and $13.89 a month, $59.70 and $96 a year. They appear only in these cards.
+           AMOUNTS: sized so that someone who uses every one of them still costs less
+           than the yearly price brings in per month (about $4.80 Pro, $7.70 Max). -->
       <div class="cards tiers">
         <article class="card">
           <h3>Free</h3>
@@ -117,14 +119,18 @@
         <article class="card lead-card">
           <h3>Pro <span class="flag">Not live yet</span></h3>
           <p class="price">$8.49 <small>a month</small></p>
-          <p class="yearly"><span>or <b>$59.70</b> billed yearly</span><span class="per">$5 a month <span class="flag">40% off</span></span></p>
+          <div class="yearly">
+            <p class="y-head"><span>Billed yearly</span><span class="flag">40% off</span></p>
+            <p class="y-price"><s class="was"><span class="vh">Instead of </span>$101.88</s> <b>$59.70</b> <small>a year</small></p>
+            <p class="y-per">About $5 a month. $101.88 is twelve months at $8.49.</p>
+          </div>
           <p class="muted sub">Enough for a full course load.</p>
           <ul class="ticks">
             <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything in Free</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 30 practice tests and 4 video lessons, written by a stronger model</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 15 practice tests and 2 video lessons, written by a stronger model</span></li>
             <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>100 worked problems and 500 questions to the tutor</span></li>
             <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>10 handwritten pages typed up</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>40 lesson slides read aloud in a natural voice</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>20 lesson slides read aloud in a natural voice</span></li>
           </ul>
           <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
           <a class="btn subscribe" href="#pricing" aria-disabled="true">Get Pro</a>
@@ -134,14 +140,18 @@
         <article class="card">
           <h3>Max <span class="flag">Not live yet</span></h3>
           <p class="price">$13.89 <small>a month</small></p>
-          <p class="yearly"><span>or <b>$96</b> billed yearly</span><span class="per">$8 a month <span class="flag">42% off</span></span></p>
+          <div class="yearly">
+            <p class="y-head"><span>Billed yearly</span><span class="flag">42% off</span></p>
+            <p class="y-price"><s class="was"><span class="vh">Instead of </span>$166.68</s> <b>$96</b> <small>a year</small></p>
+            <p class="y-per">$8 a month. $166.68 is twelve months at $13.89.</p>
+          </div>
           <p class="muted sub">For exam season and heavy weeks.</p>
           <ul class="ticks">
             <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Everything in Pro</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 50 practice tests and 8 video lessons</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>Each month: 25 practice tests and 4 video lessons</span></li>
             <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>200 worked problems and 1,000 questions to the tutor</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>20 handwritten pages typed up</span></li>
-            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>80 lesson slides read aloud in a natural voice</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>15 handwritten pages typed up</span></li>
+            <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>40 lesson slides read aloud in a natural voice</span></li>
           </ul>
           <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
           <a class="btn secondary subscribe" href="#pricing" aria-disabled="true">Get Max</a>
