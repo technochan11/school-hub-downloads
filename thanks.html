@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back to School Hub | School Hub</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=mxcww04m">
+<script src="theme.js?v=mxcww04m"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">School Hub</a>
+    <nav class="nav-links">
+      <a href="./#does">What it does</a>
+      <a href="./#pricing">Pricing</a>
+      <a href="./#get">Download</a>
+    </nav>
+    <a class="btn" href="./#get">Download</a>
+  </div>
+</header>
+
+<main class="doc">
+<!-- Where Stripe sends the browser after a payment, and after the "manage
+     your plan" page. Landing here proves nothing and changes nothing: the
+     plan is switched on by the server when Stripe itself reports the payment.
+     Hand-written, not made by build.js. -->
+<h1 id="thanksHead">Thank you. You can go back to School Hub now.</h1>
+<p id="thanksBody">Your plan switches on by itself, usually within a minute. Open School Hub, go to Settings, and look under Your plan. A receipt is on its way to the email used to pay.</p>
+<p>If the plan has not changed after ten minutes, close School Hub and open it again. Nothing is charged twice by doing that.</p>
+<script>
+  // Coming back from "Manage plan" instead of from paying.
+  if (/[?&]from=manage/.test(location.search)) {
+    document.getElementById('thanksHead').textContent = 'All done. You can go back to School Hub now.';
+    document.getElementById('thanksBody').textContent = 'Anything you changed shows in School Hub within a minute, in Settings under Your plan.';
+  }
+</script>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>School Hub, made by Noah.</span>
+    <button type="button" class="theme-toggle" id="themeToggle">Colours</button>
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
