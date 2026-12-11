@@ -738,6 +738,10 @@ footer nav { display: flex; gap: 20px; margin-left: auto; }
 
 .doc strong { color: var(--text); }
 
+.doc table { display: block; overflow-x: auto; border-collapse: collapse; margin: 18px 0; font-size: 0.94rem; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--border); color: var(--muted); min-width: 9ch; }
+.doc th { color: var(--text); font-weight: 600; }
+
 .doc ul { padding-left: 20px; display: grid; gap: 8px; margin: 16px 0; }
 
 .doc code {
