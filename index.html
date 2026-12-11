@@ -138,9 +138,9 @@
               <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>100 worked problems, 500 questions to the tutor, and no limit on flashcard sets</span></li>
               <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>10 handwritten pages typed up and 20 lesson slides read in a natural voice</span></li>
             </ul>
-            <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
-            <a class="btn subscribe" href="#pricing" aria-disabled="true">Get Pro</a>
-            <p class="after-btn">Checkout is not open yet.</p>
+            <!-- A plan is bought inside the app, where the account is signed in, so the button leads to the download. -->
+            <a class="btn subscribe" href="#get">Get Pro</a>
+            <p class="after-btn">You buy it inside Deskmate: open Settings, then Your plan.</p>
           </article>
 
           <article class="plan" data-monthly="13.89" data-yearly="96">
@@ -153,9 +153,8 @@
               <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>200 worked problems and 1,000 questions to the tutor</span></li>
               <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>15 handwritten pages typed up and 40 lesson slides read in a natural voice</span></li>
             </ul>
-            <!-- STRIPE: put the Checkout link in href and drop aria-disabled. -->
-            <a class="btn outline subscribe" href="#pricing" aria-disabled="true">Get Max</a>
-            <p class="after-btn">Checkout is not open yet.</p>
+            <a class="btn outline subscribe" href="#get">Get Max</a>
+            <p class="after-btn">You buy it inside Deskmate: open Settings, then Your plan.</p>
           </article>
         </div>
         <p class="plans-fine">Pro has everything in Free, and Max has everything in Pro. Amounts start again on the 1st of each month.</p>
@@ -308,11 +307,6 @@
     show('yearly');
   })();
 
-  // Until Stripe is switched on, the plan buttons say so rather than
-  // pretending to go somewhere.
-  document.querySelectorAll('.subscribe').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.preventDefault(); });
-  });
 </script>
 
 </body>
