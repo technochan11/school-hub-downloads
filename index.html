@@ -138,9 +138,11 @@
               <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>100 worked problems, 500 questions to the tutor, and no limit on flashcard sets</span></li>
               <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>10 handwritten pages typed up and 20 lesson slides read in a natural voice</span></li>
             </ul>
-            <!-- A plan is bought inside the app, where the account is signed in, so the button leads to the download. -->
-            <a class="btn subscribe" href="#get">Get Pro</a>
-            <p class="after-btn">You buy it inside Deskmate: open Settings, then Your plan.</p>
+            <!-- The script at the bottom turns this into: sign in with Google,
+                 then Stripe's payment page for that account. Without scripts
+                 it leads to the download, and the plan is bought in the app. -->
+            <a class="btn subscribe" href="#get" data-buy="pro">Get Pro</a>
+            <p class="after-btn" data-buy-note role="status">Sign in with the Google account you use in Deskmate, then pay on Stripe's page. You can also buy it inside Deskmate, in Settings under Your plan.</p>
           </article>
 
           <article class="plan" data-monthly="13.89" data-yearly="96">
@@ -153,8 +155,8 @@
               <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>200 worked problems and 1,000 questions to the tutor</span></li>
               <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span>15 handwritten pages typed up and 40 lesson slides read in a natural voice</span></li>
             </ul>
-            <a class="btn outline subscribe" href="#get">Get Max</a>
-            <p class="after-btn">You buy it inside Deskmate: open Settings, then Your plan.</p>
+            <a class="btn outline subscribe" href="#get" data-buy="max">Get Max</a>
+            <p class="after-btn" data-buy-note role="status">Sign in with the Google account you use in Deskmate, then pay on Stripe's page. You can also buy it inside Deskmate, in Settings under Your plan.</p>
           </article>
         </div>
         <p class="plans-fine">Pro has everything in Free, and Max has everything in Pro. Amounts start again on the 1st of each month.</p>
@@ -202,20 +204,20 @@
         <article class="card" data-os="mac">
           <header>
             <h3><svg aria-hidden="true"><use href="#ic-apple"></use></svg>Mac</h3>
-            <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub.dmg">Download for Mac</a>
+            <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/Deskmate.dmg">Download for Mac</a>
           </header>
           <ol>
             <li>Open the downloaded file and drag <strong>Deskmate</strong> onto <strong>Applications</strong>.</li>
             <li>Open it. The first time, the Mac says it cannot check the app for malware, because it is not signed with a paid certificate yet. Click <strong>Done</strong>.</li>
             <li>Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>. After that it opens normally.</li>
           </ol>
-          <p class="alt">That build is for Apple chips, M1 and newer. On an Intel Mac (2019 or older) take <a href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub-intel.dmg">School-Hub-intel.dmg</a> instead. To check which you have: Apple menu, About This Mac.</p>
+          <p class="alt">That build is for Apple chips, M1 and newer. On an Intel Mac (2019 or older) take <a href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/Deskmate-intel.dmg">Deskmate-intel.dmg</a> instead. To check which you have: Apple menu, About This Mac.</p>
         </article>
 
         <article class="card" data-os="win">
           <header>
             <h3><svg aria-hidden="true"><use href="#ic-windows"></use></svg>Windows</h3>
-            <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/School-Hub-Setup.exe">Download for Windows</a>
+            <a class="btn" href="https://github.com/technochan11/school-hub-downloads/releases/latest/download/Deskmate-Setup.exe">Download for Windows</a>
           </header>
           <ol>
             <li>Open the downloaded file.</li>
@@ -285,12 +287,14 @@
     var cents = function (v) { return Math.round(parseFloat(v) * 100); };
     var money = function (c) { return '$' + (c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2)); };
     var best = 0;
+    var showing = 'yearly';
     plans.forEach(function (p) {
       var m = cents(p.dataset.monthly), y = cents(p.dataset.yearly);
       best = Math.max(best, (m * 12 - y) / (m * 12));
     });
     document.querySelector('[data-pct]').textContent = Math.round(best * 100);
     function show(bill) {
+      showing = bill;
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.bill === bill)); });
       plans.forEach(function (p) {
         var m = cents(p.dataset.monthly), y = cents(p.dataset.yearly), saved = m * 12 - y;
@@ -305,6 +309,87 @@
     }
     buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.bill); }); });
     show('yearly');
+
+    // ---------- Get Pro and Get Max ----------
+    // A plan belongs to a Deskmate account, so buying starts with signing in:
+    //   1. the button sends the browser to Google (through the Deskmate
+    //      database, the same sign-in the app uses), which sends it back here
+    //      with ?buy=pro_year and a login in the part of the address after #;
+    //   2. this page hands that login to the billing function, which answers
+    //      with Stripe's payment page for that account, and goes there.
+    // The login is used for that one request and never kept: it is wiped from
+    // the address bar straight away and stored nowhere. Paying happens on
+    // Stripe's site; no card detail comes near this page.
+    // Both values below are public (they are in the app too). For step 1 to
+    // come back here, this site's address has to be in the database's list of
+    // Redirect URLs (supabase/README.md, step 6d).
+    var API = 'https://girejbzqcnxxnhglorku.supabase.co';
+    var KEY = 'sb_publishable_e6NNvc5-X2o_CG129Zl70Q_inKyNtR7';
+    var links = [].slice.call(document.querySelectorAll('[data-buy]'));
+    var busy = false;
+    function say(plan, text) {
+      var link = document.querySelector('[data-buy="' + plan + '"]');
+      link.parentNode.querySelector('[data-buy-note]').textContent = text;
+    }
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        var plan = link.dataset.buy;
+        var back = location.origin + location.pathname + '?buy=' + plan + '_' + (showing === 'yearly' ? 'year' : 'month');
+        say(plan, 'Taking you to Google to sign in.');
+        // prompt=select_account: always ask which Google account, since the
+        // plan goes to whichever one is picked.
+        location.href = API + '/auth/v1/authorize?provider=google&prompt=select_account&redirect_to=' + encodeURIComponent(back);
+      });
+    });
+    // A page brought back by the browser's Back button can be clicked again.
+    window.addEventListener('pageshow', function () { busy = false; });
+
+    // Step 2: back from Google.
+    var asked = /[?&]buy=(pro|max)_(month|year)\b/.exec(location.search);
+    if (asked) {
+      var plan = asked[1], period = asked[2];
+      var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+      var query = new URLSearchParams(location.search);
+      var token = hash.get('access_token');
+      var refused = hash.get('error_description') || query.get('error_description');
+      // Out of the address bar and the history before anything else happens.
+      history.replaceState(null, '', location.pathname + '#pricing');
+      show(period === 'year' ? 'yearly' : 'monthly');
+      document.getElementById('pricing').scrollIntoView();
+      var name = plan === 'max' ? 'Max' : 'Pro';
+      if (!token) {
+        say(plan, refused
+          ? 'The sign-in did not finish (' + refused.replace(/\+/g, ' ') + '). Press Get ' + name + ' to try again.'
+          : 'The sign-in did not finish. Press Get ' + name + ' to try again.');
+      } else {
+        busy = true;
+        say(plan, 'Signed in. Opening the payment page.');
+        fetch(API + '/functions/v1/billing', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', apikey: KEY, authorization: 'Bearer ' + token },
+          body: JSON.stringify({ action: 'checkout', plan: plan, period: period })
+        })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (r) {
+            if (r.ok && /^https:\/\//.test(r.d.url || '')) {
+              // Already paying: the server sends the manage-your-plan page
+              // instead of a second checkout, so nobody is charged twice.
+              if (r.d.kind === 'portal') say(plan, 'This account already has a plan. Opening the page where you can change it.');
+              location.href = r.d.url;
+              return;
+            }
+            busy = false;
+            say(plan, (r.d.error || 'The payment page could not be opened.') + ' Press Get ' + name + ' to try again.');
+          })
+          .catch(function () {
+            busy = false;
+            say(plan, 'Could not reach Deskmate. Check your internet connection, then press Get ' + name + ' again.');
+          });
+      }
+    }
   })();
 
 </script>
